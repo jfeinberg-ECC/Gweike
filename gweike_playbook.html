@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GWEIKE × Everlasting Capital — Financing Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --blue: #1a3a5c;
+    --gweike-blue: #1565C0;
+    --accent: #c8a84b;
+    --accent-light: #f0e0a8;
+    --light: #f4f6f9;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --muted: #5a6a7a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HERO HEADER */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #1a4a7a 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.015) 40px,
+      rgba(255,255,255,0.015) 80px
+    );
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0; right: 0;
+    height: 60px;
+    background: var(--light);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    padding: 56px 48px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .logos-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 44px;
+  }
+
+  .logo-box {
+    background: white;
+    border-radius: 12px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  }
+
+  .logo-box img {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+
+  .logo-divider {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--accent);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 58px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .hero-title span {
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  /* MAIN CONTENT */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 48px 80px;
+  }
+
+  /* OBJECTIVE BANNER */
+  .objective-banner {
+    background: linear-gradient(135deg, var(--accent) 0%, #b8922a 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .objective-banner::before {
+    content: '"';
+    position: absolute;
+    right: 24px;
+    top: -10px;
+    font-size: 120px;
+    font-family: 'Playfair Display', serif;
+    color: rgba(255,255,255,0.15);
+    line-height: 1;
+  }
+
+  .objective-banner p {
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.5;
+    max-width: 480px;
+  }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--gweike-blue);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+
+  /* TWO-COL GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 2px 16px rgba(13,27,42,0.06);
+    border: 1px solid rgba(13,27,42,0.06);
+    position: relative;
+  }
+
+  .card.full { grid-column: 1 / -1; }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 20px;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .card p, .card li {
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .card ul { list-style: none; }
+  .card li {
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(13,27,42,0.05);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .card li:last-child { border-bottom: none; }
+  .card li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* PROCESS STEPS */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 40px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    background: white;
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 16px rgba(13,27,42,0.06);
+    border: 1px solid rgba(13,27,42,0.06);
+    position: relative;
+  }
+
+  .step + .step {
+    margin-top: 12px;
+  }
+
+  .step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), var(--gweike-blue));
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-body h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .step-body p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* EMAIL TEMPLATE */
+  .email-box {
+    background: #f8fafc;
+    border: 1px solid #dce5ef;
+    border-left: 4px solid var(--gweike-blue);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-top: 16px;
+  }
+
+  .email-subject {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gweike-blue);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .email-box p {
+    font-size: 14px;
+    color: #3a4a5a;
+    line-height: 1.8;
+  }
+
+  /* HIGHLIGHTS STRIP */
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .highlight-item {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: 0 2px 16px rgba(13,27,42,0.06);
+    border: 1px solid rgba(13,27,42,0.06);
+  }
+
+  .highlight-item .big {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--navy);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .highlight-item .label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* CTA FOOTER */
+  .cta-strip {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-strip::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(200,168,75,0.12);
+  }
+
+  .cta-strip h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 10px;
+  }
+
+  .cta-strip p {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--accent), #b8922a);
+    color: var(--navy);
+  }
+
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: white;
+  }
+
+  /* MISTAKES & SUCCESS */
+  .two-tone {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .tone-card {
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .tone-card.red {
+    background: #fff5f5;
+    border: 1px solid #ffd5d5;
+  }
+
+  .tone-card.green {
+    background: #f0faf4;
+    border: 1px solid #c0e8cf;
+  }
+
+  .tone-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .tone-card.red h3 { color: #c0392b; }
+  .tone-card.green h3 { color: #1a7a3a; }
+
+  .tone-card ul { list-style: none; }
+  .tone-card li {
+    font-size: 14px;
+    color: #4a5a6a;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .tone-card li:last-child { border-bottom: none; }
+
+  .tone-card.red li::before { content: '✗'; color: #e74c3c; font-weight: 700; flex-shrink: 0; }
+  .tone-card.green li::before { content: '✓'; color: #27ae60; font-weight: 700; flex-shrink: 0; }
+
+  @media (max-width: 640px) {
+    .hero-inner, .content { padding: 32px 24px 48px; }
+    .grid-2, .two-tone, .highlights { grid-template-columns: 1fr; }
+    .logos-row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="logos-row">
+      <div class="logo-box">
+        <img src="data:image/jpeg;base64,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" alt="GWEIKE Laser">
+      </div>
+      <div class="logo-divider">×</div>
+      <div class="logo-box">
+        <img src="data:image/jpeg;base64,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" alt="Everlasting Capital">
+      </div>
+    </div>
+    <div class="hero-eyebrow">Sales Rep Financing Playbook</div>
+    <h1 class="hero-title">Close More Deals.<br><span>Finance Every One.</span></h1>
+    <p class="hero-sub">Offer financing as a standard option — not a backup plan. Here's exactly how to do it.</p>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- KEY NUMBERS -->
+  <div class="highlights">
+    <div class="highlight-item">
+      <span class="big">12–60</span>
+      <span class="label">Month financing terms available</span>
+    </div>
+    <div class="highlight-item">
+      <span class="big">↑</span>
+      <span class="label">Higher close rate &amp; deal size</span>
+    </div>
+    <div class="highlight-item">
+      <span class="big">0</span>
+      <span class="label">Commitment to pre-qualify</span>
+    </div>
+    <div class="highlight-item">
+      <span class="big">Fast</span>
+      <span class="label">Immediate outreach after intro email</span>
+    </div>
+  </div>
+
+  <!-- WHY IT WORKS -->
+  <div style="margin-bottom: 12px;">
+    <div class="section-label">Strategy</div>
+    <div class="section-title">Why This Works</div>
+  </div>
+  <div class="grid-2" style="margin-bottom: 48px;">
+    <div class="card">
+      <div class="card-icon">💡</div>
+      <h3>Removes Sticker Shock</h3>
+      <p>Shifts the conversation from total price to a comfortable monthly payment — making large purchases feel accessible immediately.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h3>Locks In the Customer</h3>
+      <p>Keeps buyers from shopping competitors. When they're pre-qualified through you, the deal stays with you.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h3>Bigger Deal Sizes</h3>
+      <p>Monthly payment framing encourages customers to choose better configurations they'd otherwise skip on a cash basis.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Faster Closes</h3>
+      <p>Pre-qualification is quick and non-committal. Removing the cash barrier dramatically shortens the sales cycle.</p>
+    </div>
+  </div>
+
+  <!-- WHEN TO INTRODUCE -->
+  <div style="margin-bottom: 20px;">
+    <div class="section-label">Timing</div>
+    <div class="section-title">When to Introduce Financing</div>
+  </div>
+  <div class="card full" style="margin-bottom: 48px; border-left: 4px solid var(--accent);">
+    <h3 style="font-size:22px; margin-bottom:10px;">Early. Every Time. No Exceptions.</h3>
+    <p style="font-size:15px; margin-bottom:16px;">Do <strong>not</strong> wait until a price objection comes up. Use this line as soon as you quote:</p>
+    <div class="email-box">
+      <div class="email-subject">Script</div>
+      <p><em>"We offer financing from 12 to 60 months so you can structure this around your cash flow. Were you looking to pay cash or finance?"</em></p>
+    </div>
+    <p style="margin-top:14px; font-size:14px; color:var(--muted);">And for warm-close moments: <em>"Most customers finance to preserve cash. If we can get this into a comfortable monthly number — would you move forward? It's a quick pre-qualification and doesn't commit you to anything."</em></p>
+  </div>
+
+  <!-- PROCESS -->
+  <div style="margin-bottom: 20px;">
+    <div class="section-label">Execution</div>
+    <div class="section-title">The Process</div>
+  </div>
+  <div class="steps" style="margin-bottom: 48px;">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Quote the Machine</h4>
+        <p>Prepare and present the machine quote as normal.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Introduce Financing</h4>
+        <p>Use the script above. Ask cash or finance — early, every time.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Send the Intro Email</h4>
+        <p>Include customer name, phone, email, and attach the quote. Send immediately — don't wait.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL TEMPLATE -->
+  <div style="margin-bottom: 12px;">
+    <div class="section-label">Templates</div>
+    <div class="section-title">Customer Intro Email</div>
+  </div>
+  <div class="card full" style="margin-bottom: 48px;">
+    <p style="font-size:13px; color:var(--muted); margin-bottom:4px;">Send to: <strong style="color:var(--navy);">jfeinberg@everlastingcapital.com</strong></p>
+    <div class="email-box">
+      <div class="email-subject">Subject: Financing Options for Your GWEIKE Laser</div>
+      <p>
+        Hi <em>[Customer Name]</em>,<br><br>
+        I wanted to introduce you to Josh at Everlasting Capital who handles our financing options. He will walk you through available programs and help structure something that fits your needs.<br><br>
+        Josh — <em>[Customer Name]</em> is reviewing the machine and I have attached the quote. I'll let you both take it from here.<br><br>
+        Best,<br>
+        <em>[Your Name]</em>
+      </p>
+    </div>
+  </div>
+
+  <!-- MISTAKES & SUCCESS -->
+  <div style="margin-bottom: 20px;">
+    <div class="section-label">Do's &amp; Don'ts</div>
+    <div class="section-title">Common Mistakes vs. What Success Looks Like</div>
+  </div>
+  <div class="two-tone" style="margin-bottom: 48px;">
+    <div class="tone-card red">
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Waiting too long to mention financing</li>
+        <li>Assuming the customer is paying cash</li>
+        <li>Not sending the intro email immediately</li>
+        <li>Overcomplicating the process</li>
+      </ul>
+    </div>
+    <div class="tone-card green">
+      <h3>What Success Looks Like</h3>
+      <ul>
+        <li>Financing mentioned on every single deal</li>
+        <li>Intro emails sent immediately after quoting</li>
+        <li>Faster closes across the board</li>
+        <li>Higher average sale amounts</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CTA FOOTER -->
+  <div class="cta-strip">
+    <h2>Two Ways to Close More Deals</h2>
+    <p>Send the intro email — or share the self-serve link. Either way, move fast.</p>
+    <div class="cta-buttons">
+      <a href="mailto:jfeinberg@everlastingcapital.com" class="btn btn-gold">✉ Email Josh at Everlasting Capital</a>
+      <a href="https://www.everlastingcapital.com/gweike" class="btn btn-outline">🔗 Self-Serve Application Portal</a>
+    </div>
+    <p style="margin-top:20px; font-size:12px; color:rgba(255,255,255,0.35);">Use the portal link on quotes, website, and email signature for private applications.</p>
+  </div>
+
+</div>
+</body>
+</html>
